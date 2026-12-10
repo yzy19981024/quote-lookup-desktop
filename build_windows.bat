@@ -33,10 +33,8 @@ if exist "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" (
 echo 构建完成。
 echo EXE: dist\QuoteLookup\QuoteLookup.exe
 echo 如安装了 Inno Setup，安装包位于 dist 目录。
-pause
 exit /b 0
 
 :failed
 echo 构建失败，请检查上方错误信息。
-pause
 exit /b 1
