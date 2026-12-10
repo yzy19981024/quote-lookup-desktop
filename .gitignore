@@ -1,0 +1,22 @@
+
+# 客户报价数据：禁止上传
+data/quotes.db
+data/backups/
+data/uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# 本地运行环境
+.venv/
+__pycache__/
+*.py[cod]
+
+# 构建生成文件
+build/
+dist/
+*.spec
+
+# 系统文件
+.DS_Store
+Thumbs.db
