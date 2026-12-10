@@ -34,7 +34,6 @@ echo "===== 开始构建 Mac 软件 ====="
   --add-data "templates:templates" \
   --add-data "static:static" \
   --add-data "data:data" \
-  --collect-all PySide6 \
   --collect-all shiboken6 \
   --collect-all uvicorn \
   --hidden-import PySide6.QtWebEngineWidgets \
