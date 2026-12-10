@@ -19,4 +19,9 @@ app.include_router(database_router)
 def startup(): init_db()
 
 @app.get('/',response_class=HTMLResponse)
-def index(request:Request): return templates.TemplateResponse('index.html',{'request':request})
+def index(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={"request": request},
+    )
