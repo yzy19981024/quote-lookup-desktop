@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本地报价查询系统</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><div class="head-inner"><h1>本地报价查询系统</h1><nav>
+<button data-tab="search" class="active">报价查询</button><button data-tab="batches">Excel 上传管理</button><button data-tab="database">数据库管理</button>
+</nav></div></header>
+<main>
+<section id="search" class="panel"><div class="section-head"><div><h2>报价查询</h2><p class="muted">支持多个货号，使用换行、逗号或分号分隔。</p></div></div>
+<textarea id="codes" placeholder="请输入一个或多个货号"></textarea><button id="searchBtn">查询报价</button>
+<div class="copy-settings"><div class="section-head"><b>一键复制字段设置</b><span class="muted">本次软件运行期间有效，关闭后恢复默认</span></div><div id="copyFields" class="check-grid"></div></div>
+<div id="results"></div></section>
+<section id="batches" class="panel hidden"><h2>Excel 上传管理</h2><p class="muted">这里删除上传记录只会隐藏记录，不会删除数据库报价。需要永久删除报价，请前往“数据库管理”。</p>
+<div class="upload-row"><input type="file" id="excel" accept=".xlsx,.xlsm"><button id="uploadBtn">上传 Excel</button><a href="/api/database/template">下载标准导入模板</a></div><div id="uploadMsg" class="muted"></div><div id="batchesList"></div></section>
+<section id="database" class="panel hidden"><div class="section-head"><div><h2>数据库管理</h2><p class="muted">管理所有报价数据，包括隐藏上传记录对应的数据和手动新增数据。</p></div><button id="backupBtn" class="secondary">立即备份数据库</button></div>
+<div class="toolbar"><input id="dbSearch" placeholder="搜索货号、名称或报价人"><select id="sourceFilter"><option value="">全部来源</option><option value="excel">Excel 导入</option><option value="manual">手动新增</option></select><button id="dbSearchBtn">查询</button><button id="newQuoteBtn" class="secondary">新增数据</button></div>
+<div class="toolbar export-toolbar"><label>导出范围</label><select id="exportScope"><option value="all">全部有效数据</option><option value="filtered">当前搜索/筛选结果</option><option value="batch">指定 Excel 上传批次</option><option value="selected">手动勾选记录</option></select><select id="exportBatch" class="hidden"></select><button id="exportBtn">导出 Excel</button></div>
+<div id="editForm" class="edit-form hidden"></div><div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="selectAll"></th><th>ID</th><th>货号</th><th>名称</th><th>原价</th><th>采购价</th><th>折扣</th><th>折扣系数</th><th>推荐折扣</th><th>推荐价格</th><th>货期</th><th>报价日期</th><th>来源</th><th>操作</th></tr></thead><tbody id="dbRows"></tbody></table></div><div id="dbInfo" class="muted"></div>
+<div class="source-manager"><h3>Excel 来源批次管理</h3><p class="muted">包括已隐藏的上传记录。永久删除批次报价前，系统会先自动备份；来源信息保留。</p><div id="sourceList"></div><h3>数据库备份与恢复</h3><p class="muted">恢复前系统会先自动备份当前数据库。恢复会将当前报价数据替换为所选备份时的数据。</p><div id="backupList"></div></div>
+</section>
+</main><div id="toast" class="toast"></div><script src="/static/app.js"></script></body></html>
