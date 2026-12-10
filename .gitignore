@@ -20,3 +20,18 @@ dist/
 # 系统文件
 .DS_Store
 Thumbs.db
+
+# Excel客户数据和本地工作簿
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+~$*.xlsx
+~$*.xls
+
+# 本地配置和敏感密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
