@@ -20,17 +20,27 @@ jobs:
             arch: arm64
           - runner: macos-15-intel
             arch: x86_64
+
     runs-on: ${{ matrix.runner }}
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Download source code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run application tests
-        run: python -m unittest discover -s tests -v
-      - name: Build macOS app and DMG
+
+      - name: Install and run tests
+        run: |
+          python -m pip install -r requirements-desktop.txt
+          python -m unittest discover -s tests -v
+
+      - name: Build Mac application
         run: bash build_mac.sh
-      - name: Upload macOS installer
+
+      - name: Upload Mac installer
         uses: actions/upload-artifact@v4
         with:
           name: quote-lookup-macos-${{ matrix.arch }}
@@ -41,18 +51,29 @@ jobs:
 
   build-windows:
     runs-on: windows-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Download source code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run application tests
-        run: py -3.11 -m unittest discover -s tests -v
+
+      - name: Install and run tests
+        shell: cmd
+        run: |
+          py -3.11 -m pip install -r requirements-desktop.txt
+          py -3.11 -m unittest discover -s tests -v
+
       - name: Install Inno Setup
         run: choco install innosetup --yes --no-progress
-      - name: Build Windows EXE and installer
+
+      - name: Build Windows application
         shell: cmd
         run: build_windows.bat
+
       - name: Upload Windows installer
         uses: actions/upload-artifact@v4
         with:
@@ -64,15 +85,21 @@ jobs:
 
   publish-release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [build-macos, build-windows]
+    needs:
+      - build-macos
+      - build-windows
+
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/download-artifact@v4
+      - name: Download all installers
+        uses: actions/download-artifact@v4
         with:
           pattern: quote-lookup-*
           path: release-assets
           merge-multiple: true
-      - name: Publish installers to GitHub Release
+
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
